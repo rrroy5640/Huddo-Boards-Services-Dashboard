@@ -1,73 +1,152 @@
-# React + TypeScript + Vite
+# Huddo Boards Services Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Tech Stack
 
-Currently, two official plugins are available:
+- **React 19** - UI library
+- **TypeScript** - Type safety
+- **Vite** - Build tool and dev server
+- **Tailwind CSS** - Styling
+- **Vitest** - Testing framework
+- **React Testing Library** - Component testing
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Prerequisites
 
-## React Compiler
+- Node.js (v18 or higher recommended)
+- npm or yarn package manager
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Getting Started
 
-## Expanding the ESLint configuration
+### Installation
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Clone the repository and install dependencies:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Development
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Start the development server:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+The application will be available at `http://localhost:5173` (or the next available port).
+
+The dev server includes:
+
+- Hot Module Replacement (HMR)
+- Fast refresh for React components
+- TypeScript type checking
+
+### Building for Production
+
+Build the production-ready bundle:
+
+```bash
+npm run build
+```
+
+The built files will be in the `dist` directory.
+
+### Preview Production Build
+
+Preview the production build locally:
+
+```bash
+npm run preview
+```
+
+## Testing
+
+### Run Tests
+
+Run tests in watch mode:
+
+```bash
+npm test
+```
+
+### Run Tests Once
+
+Run all tests once without watch mode:
+
+```bash
+npm run test:run
+```
+
+### Test UI
+
+Launch the Vitest UI for a better testing experience:
+
+```bash
+npm run test:ui
+```
+
+## Code Quality
+
+### Linting
+
+Check code for linting errors:
+
+```bash
+npm run lint
+```
+
+### Type Checking
+
+Check TypeScript types:
+
+```bash
+npx tsc --noEmit
+```
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── Dashboard.tsx       # Main dashboard component
+│   └── ui/                 # Reusable UI components
+│       ├── button.tsx
+│       └── card.tsx
+├── services/
+│   └── api.ts              # API service layer
+├── lib/
+│   └── utils.ts           # Utility functions
+└── test/
+    └── setup.ts           # Test configuration
+```
+
+## Features
+
+- 📊 Display services and their versions
+- 🔄 Refresh services data
+- ⚡ Fast loading with error handling
+- 🎨 Modern and responsive UI
+- ✅ Comprehensive test coverage
+
+## API
+
+The application fetches services from:
+
+```
+https://boards.api.huddo.com/v
+```
+
+## Available Scripts
+
+| Command            | Description              |
+| ------------------ | ------------------------ |
+| `npm run dev`      | Start development server |
+| `npm run build`    | Build for production     |
+| `npm run preview`  | Preview production build |
+| `npm test`         | Run tests in watch mode  |
+| `npm run test:run` | Run tests once           |
+| `npm run test:ui`  | Launch Vitest UI         |
+| `npm run lint`     | Run ESLint               |
+
+## License
+
+Private project
