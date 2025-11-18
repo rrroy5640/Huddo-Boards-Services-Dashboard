@@ -1,40 +1,48 @@
-import { useEffect, useState } from "react"
-import { fetchServices, type Service } from "@/services/api"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { RefreshCw } from "lucide-react"
+import { useEffect, useState } from "react";
+import { fetchServices, type Service } from "@/services/api";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { RefreshCw } from "lucide-react";
 
 export function Dashboard() {
-  const [services, setServices] = useState<Service[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const [services, setServices] = useState<Service[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   const loadServices = async () => {
     try {
-      setLoading(true)
-      setError(null)
-      const data = await fetchServices()
-      setServices(data)
+      setLoading(true);
+      setError(null);
+      const data = await fetchServices();
+      setServices(data);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load services")
+      setError(err instanceof Error ? err.message : "Failed to load services");
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   useEffect(() => {
-    loadServices()
-  }, [])
+    loadServices();
+  }, []);
 
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center">
         <div className="text-center">
           <RefreshCw className="mx-auto h-8 w-8 animate-spin text-muted-foreground" />
-          <p className="mt-4 text-lg text-muted-foreground">Loading services...</p>
+          <p className="mt-4 text-lg text-muted-foreground">
+            Loading services...
+          </p>
         </div>
       </div>
-    )
+    );
   }
 
   if (error) {
@@ -53,7 +61,7 @@ export function Dashboard() {
           </CardContent>
         </Card>
       </div>
-    )
+    );
   }
 
   return (
@@ -61,7 +69,9 @@ export function Dashboard() {
       <div className="container mx-auto px-4 py-8">
         <div className="mb-8 flex items-center justify-between">
           <div>
-            <h1 className="text-4xl font-bold tracking-tight">Huddo Boards Services</h1>
+            <h1 className="text-4xl font-bold tracking-tight">
+              Huddo Boards Services
+            </h1>
             <p className="mt-2 text-muted-foreground">
               Overview of all available services and their versions
             </p>
@@ -81,15 +91,24 @@ export function Dashboard() {
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
-              <Card key={service.name} className="transition-all hover:shadow-md">
+              <Card
+                key={service.name}
+                className="transition-all hover:shadow-md"
+              >
                 <CardHeader>
-                  <CardTitle className="text-2xl capitalize">{service.name}</CardTitle>
+                  <CardTitle className="text-2xl capitalize">
+                    {service.name}
+                  </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-2">
                     <div className="flex items-center justify-between rounded-md bg-muted/50 p-3">
-                      <span className="text-sm font-medium text-muted-foreground">Version</span>
-                      <span className="text-lg font-semibold">{service.version}</span>
+                      <span className="text-sm font-medium text-muted-foreground">
+                        Version
+                      </span>
+                      <span className="text-lg font-semibold">
+                        {service.version}
+                      </span>
                     </div>
                   </div>
                 </CardContent>
@@ -103,6 +122,5 @@ export function Dashboard() {
         </div>
       </div>
     </div>
-  )
+  );
 }
-

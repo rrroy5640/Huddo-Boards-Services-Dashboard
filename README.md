@@ -119,13 +119,6 @@ src/
     └── setup.ts           # Test configuration
 ```
 
-## Features
-
-- 📊 Display services and their versions
-- 🔄 Refresh services data
-- ⚡ Fast loading with error handling
-- 🎨 Modern and responsive UI
-- ✅ Comprehensive test coverage
 
 ## API
 
